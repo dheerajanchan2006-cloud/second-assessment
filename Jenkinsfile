@@ -20,7 +20,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
                     withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=second-assessment -Dsonar.token=%SONAR_TOKEN%'
+                        bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=second-assessment -Dsonar.token=%SONAR_TOKEN%'
                     }
                 }
             }
