@@ -15,6 +15,16 @@ pipeline {
                 bat 'mvn clean verify'
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=second-assessment -Dsonar.token=%SONAR_TOKEN%'
+                    }
+                }
+            }
+        }
     }
 
     post {
